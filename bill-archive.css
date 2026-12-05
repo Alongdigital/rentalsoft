@@ -1,0 +1,316 @@
+
+/* =========================================
+   ALONG DIGITAL
+   PREVIOUS MONTH ARCHIVE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080e1a;
+    --card: #111c2d;
+    --sidebar: #0c1524;
+    --blue: #2583ff;
+    --blue-light: #48a2ff;
+    --text: #f1f5ff;
+    --muted: #8998ad;
+    --border: #223149;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 75px;
+}
+
+/* HEADER */
+
+.header {
+    height: 70px;
+    width: 100%;
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 22px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand,
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #1474ff, #43b0ff);
+    color: white;
+    font-weight: bold;
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+
+    width: 255px;
+    height: calc(100vh - 70px);
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+
+    padding: 25px 16px;
+    z-index: 90;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    overflow-y: auto;
+}
+
+.sidebar.show {
+    transform: translateX(0);
+}
+
+.sidebar-logo {
+    padding: 0 8px 25px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.sidebar-logo h3 {
+    font-size: 17px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 14px 13px;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    color: white;
+    background: rgba(37, 131, 255, 0.16);
+    border-left: 3px solid var(--blue);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 22px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ARCHIVE TABLE */
+
+.archive-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: rgba(37, 131, 255, 0.09);
+}
+
+th {
+    color: var(--blue-light);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 19px 20px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+td {
+    color: var(--text);
+    font-size: 14px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 15px;
+}
+
+/* PDF LINK */
+
+.pdf-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(37, 131, 255, 0.14);
+    border: 1px solid rgba(37, 131, 255, 0.4);
+    border-radius: 7px;
+
+    color: var(--blue-light);
+    text-decoration: none;
+
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pdf-link:hover {
+    background: var(--blue);
+    color: white;
+}
+
+/* BACK BUTTON */
+
+.back-section {
+    margin-top: 24px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0 20px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.back-btn:hover {
+    border-color: var(--blue);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 22px 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .header {
+        height: 62px;
+        padding: 0 15px;
+    }
+
+    .sidebar {
+        top: 62px;
+        height: calc(100vh - 62px);
+    }
+
+    .brand h2 {
+        font-size: 17px;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    th,
+    td {
+        padding: 16px 14px;
+    }
+
+  }
