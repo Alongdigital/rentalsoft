@@ -1,63 +1,159 @@
 
-/* ==============================
+/* =====================================
    ALONG DIGITAL
    RENTAL MANAGEMENT SYSTEM
-   DASHBOARD JAVASCRIPT
-============================== */
+   MAIN DASHBOARD
+===================================== */
 
 
-// ELEMENTS
+// =====================================
+// 1. ELEMENTS
+// =====================================
+
 const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
 
 
-// SIDEBAR TOGGLE
-menuBtn.addEventListener("click", function () {
+// =====================================
+// 2. SIDEBAR NAVIGATION
+// =====================================
 
-    sidebar.classList.toggle("show");
+function closeSidebar() {
+    sidebar.classList.remove("show");
+    menuBtn.innerHTML = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
+}
+
+menuBtn.setAttribute("aria-expanded", "false");
+
+menuBtn.addEventListener("click", function (event) {
+
+    event.stopPropagation();
+
+    const isOpen = sidebar.classList.toggle("show");
+
+    menuBtn.innerHTML = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", isOpen);
 
 });
 
 
-// CLOSE SIDEBAR ON OUTSIDE CLICK
 document.addEventListener("click", function (event) {
 
-    const clickedInsideSidebar = sidebar.contains(event.target);
-    const clickedMenuButton = menuBtn.contains(event.target);
-
-    if (!clickedInsideSidebar && !clickedMenuButton) {
-        sidebar.classList.remove("show");
+    if (
+        !sidebar.contains(event.target) &&
+        !menuBtn.contains(event.target)
+    ) {
+        closeSidebar();
     }
 
 });
 
 
-// CLOSE SIDEBAR AFTER NAVIGATION
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+
+});
+
+
 const navLinks = document.querySelectorAll(".nav-link");
 
 navLinks.forEach(function (link) {
 
     link.addEventListener("click", function () {
-
-        sidebar.classList.remove("show");
-
+        closeSidebar();
     });
 
 });
 
 
-// ESCAPE KEY
-document.addEventListener("keydown", function (event) {
+// =====================================
+// 3. GOOGLE SHEETS API CONFIGURATION
+// =====================================
 
-    if (event.key === "Escape") {
-        sidebar.classList.remove("show");
+// Apps Script Web App URL yahan add hoga.
+
+const API_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+
+// =====================================
+// 4. DASHBOARD DATA FETCH
+// =====================================
+
+async function loadDashboardData() {
+
+    const total = document.getElementById("totalRooms");
+    const vacant = document.getElementById("vacantRooms");
+    const occupied = document.getElementById("occupiedRooms");
+    const booked = document.getElementById("bookedRooms");
+
+    // Loading state
+
+    total.textContent = "...";
+    vacant.textContent = "...";
+    occupied.textContent = "...";
+    booked.textContent = "...";
+
+    try {
+
+        if (API_URL.includes("YOUR_GOOGLE")) {
+            throw new Error("Backend URL not configured");
+        }
+
+        const response = await fetch(API_URL, {
+            method: "GET",
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Server response error");
+        }
+
+        const data = await response.json();
+
+        if (data.success !== true) {
+            throw new Error("Invalid backend response");
+        }
+
+        // Display backend data
+
+        total.textContent = data.totalRooms;
+        vacant.textContent = data.vacantRooms;
+        occupied.textContent = data.occupiedRooms;
+        booked.textContent = data.bookedRooms;
+
+        console.log("Dashboard data loaded:", data);
+
     }
+
+    catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        total.textContent = "--";
+        vacant.textContent = "--";
+        occupied.textContent = "--";
+        booked.textContent = "--";
+
+    }
+
+}
+
+
+// =====================================
+// 5. INITIALIZE DASHBOARD
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    loadDashboardData();
 
 });
 
 
-// DASHBOARD BACKEND PLACEHOLDER
-// Google Apps Script integration will be added later.
-
-console.log("Rental Management Dashboar
-            d Loaded Successfully.");
+// =====================================
+// END
+// =====================================
