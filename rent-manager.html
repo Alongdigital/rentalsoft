@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rent Management | Along Digital</title>
+
+    <link rel="stylesheet" href="rent-management.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo">AD</div>
+            <h2>Along Digital</h2>
+        </div>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo">AD</div>
+            <h3>Along Digital</h3>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="rooms.html" class="nav-link">
+                Room Management
+            </a>
+
+            <a href="electricity.html" class="nav-link">
+                Electricity Management
+            </a>
+
+            <a href="rent-management.html" class="nav-link active">
+                Rent Management
+            </a>
+
+            <a href="due-management.html" class="nav-link">
+                Due Management
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="page-heading">
+            <h1>Rent Management</h1>
+            <p>Manage and track monthly room rent payments.</p>
+        </div>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+
+                <span class="stat-title">
+                    Rooms Paid Their Rent
+                </span>
+
+                <h2 id="paidRooms">--</h2>
+
+                <p>This month</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span class="stat-title">
+                    Rent Received This Month
+                </span>
+
+                <h2 id="rentReceived">--</h2>
+
+                <p>Received amount</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="rentSearch"
+                    placeholder="Search room, date or amount..."
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- RENT RECORDS -->
+        <section class="records-section">
+
+            <div class="table-heading">
+                <h2>Rent Payment Records</h2>
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rentRecords">
+
+                        <tr>
+                            <td colspan="3" class="loading-text">
+                                Loading rent records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+        <section class="action-buttons">
+
+            <button
+                type="button"
+                class="back-btn"
+                onclick="history.back()"
+            >
+                ← Back
+            </button>
+
+            <a href="rent-entry.html" class="entry-btn">
+                Enter Rent +
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026, Rent Manage Designed by SSR
+    </footer>
+
+
+    <script src="rent-management.js"></script>
+
+</body>
+  </html>
+  
