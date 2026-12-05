@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electricity Bill Management | Along Digital</title>
+
+    <link rel="stylesheet" href="electricity.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="logo">AD</div>
+            <span>Along Digital</span>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-title">Navigation</div>
+
+        <a href="dashboard.html" class="nav-link">
+            Dashboard
+        </a>
+
+        <a href="rooms.html" class="nav-link">
+            Room Management
+        </a>
+
+        <a href="electricity.html" class="nav-link active">
+            Electricity Billing
+        </a>
+
+        <a href="rent.html" class="nav-link">
+            Rent Management
+        </a>
+
+        <a href="dues.html" class="nav-link">
+            Electricity & Rent Due
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="page-heading">
+
+            <h1>Electricity Bill Management</h1>
+
+            <p>Electricity Billing Overview</p>
+
+        </div>
+
+
+        <!-- BILL STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">Bill Amount</span>
+                <h2 id="billAmount">₹ --</h2>
+            </div>
+
+
+            <div class="stat-card">
+                <span class="stat-label">Received Amount</span>
+                <h2 id="receivedAmount">₹ --</h2>
+            </div>
+
+
+            <div class="stat-card">
+                <span class="stat-label">
+                    Rooms With Electricity Due
+                </span>
+
+                <h2 id="dueRooms">--</h2>
+            </div>
+
+
+            <div class="stat-card">
+                <span class="stat-label">
+                    Rooms Who Have Paid Their Bill
+                </span>
+
+                <h2 id="paidRooms">--</h2>
+            </div>
+
+
+            <div class="stat-card">
+                <span class="stat-label">Online Received</span>
+                <h2 id="onlineReceived">₹ --</h2>
+            </div>
+
+
+            <div class="stat-card">
+                <span class="stat-label">
+                    Rooms With Partial Payment
+                </span>
+
+                <h2 id="partialRooms">--</h2>
+            </div>
+
+        </section>
+
+
+        <!-- BILL MANAGEMENT LINKS -->
+        <section class="management-section">
+
+            <div class="section-heading">
+                <h2>Bill Management</h2>
+            </div>
+
+
+            <!-- CURRENT MONTH -->
+            <a href="current-electricity-bill.html"
+               class="management-card">
+
+                <div class="card-icon">📊</div>
+
+                <div class="card-content">
+
+                    <h3>View This Month Bill</h3>
+
+                    <p>
+                        View current month's electricity bill records.
+                    </p>
+
+                </div>
+
+                <span class="card-arrow">›</span>
+
+            </a>
+
+
+            <!-- PAST MONTH -->
+            <a href="past-electricity-bill.html"
+               class="management-card">
+
+                <div class="card-icon">📅</div>
+
+                <div class="card-content">
+
+                    <h3>View Past Month Bill</h3>
+
+                    <p>
+                        Access previous months' electricity bills.
+                    </p>
+
+                </div>
+
+                <span class="card-arrow">›</span>
+
+            </a>
+
+
+            <!-- BILL ENTRY -->
+            <a href="electricity-entry.html"
+               class="management-card">
+
+                <div class="card-icon">＋</div>
+
+                <div class="card-content">
+
+                    <h3>Entry of Bill This Month</h3>
+
+                    <p>
+                        Enter and manage this month's electricity bill.
+                    </p>
+
+                </div>
+
+                <span class="card-arrow">›</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>© 2026 Along Digital. All Rights Reserved.</p>
+
+    </footer>
+
+</div>
+
+
+<script src="electricity.js"></script>
+
+</body>
+</html>
