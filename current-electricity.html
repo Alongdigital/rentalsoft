@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Current Electricity Bill | Along Digital</title>
+
+    <link rel="stylesheet" href="current-electricity-bill.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo">AD</div>
+            <h2>Along Digital</h2>
+        </div>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+    </header>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo">AD</div>
+            <h3>Along Digital</h3>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="rooms.html" class="nav-link">Room Management</a>
+            <a href="electricity.html" class="nav-link active">Electricity Management</a>
+            <a href="rent-management.html" class="nav-link">Rent Management</a>
+            <a href="due-management.html" class="nav-link">Due Management</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <section class="page-heading">
+            <h1>Current Month Electricity Bill</h1>
+            <p>Electricity readings and payment status.</p>
+        </section>
+
+
+        <!-- BILL TABLE -->
+        <section class="bill-container">
+
+            <div class="table-header">
+                <h2>Electricity Bill Records</h2>
+                <span id="recordCount">-- Records</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Current Reading</th>
+                            <th>Previous Reading</th>
+                            <th>Unit Consumed</th>
+                            <th>Charge</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="billRecords">
+
+                        <tr>
+                            <td colspan="6" class="loading">
+                                Loading electricity records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <div class="back-section">
+            <a href="electricity.html" class="back-btn">
+                ← Back
+            </a>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 Along Digital. All Rights Reserved.
+    </footer>
+
+
+    <script src="current-electricity-bill.js"></script>
+
+</body>
+</html>
